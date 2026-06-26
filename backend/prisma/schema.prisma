@@ -1,0 +1,64 @@
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id       String  @id @default(uuid())
+  name     String
+  email    String  @unique
+  password String
+  role     String  // "CUSTOMER" | "ADMIN"
+  orders   Order[]
+}
+
+model Restaurant {
+  id        String     @id @default(uuid())
+  name      String
+  address   String
+  rating    Float
+  menuItems MenuItem[]
+}
+
+model MenuItem {
+  id           String      @id @default(uuid())
+  restaurantId String
+  restaurant   Restaurant  @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  name         String
+  price        Float
+  category     String
+  orderItems   OrderItem[]
+}
+
+model Order {
+  id          String      @id @default(uuid())
+  userId      String
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  totalAmount Float
+  status      String      // "PENDING" | "PAID" | "COMPLETED" | "CANCELLED"
+  createdAt   DateTime    @default(now())
+  orderItems  OrderItem[]
+  payment     Payment?
+}
+
+model OrderItem {
+  id         String   @id @default(uuid())
+  orderId    String
+  order      Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  menuItemId String
+  menuItem   MenuItem @relation(fields: [menuItemId], references: [id], onDelete: Cascade)
+  quantity   Int
+  price      Float
+}
+
+model Payment {
+  id            String @id @default(uuid())
+  orderId       String @unique
+  order         Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  paymentMethod String // "UPI" | "CARD" | "COD"
+  paymentStatus String // "PENDING" | "COMPLETED" | "FAILED"
+}
