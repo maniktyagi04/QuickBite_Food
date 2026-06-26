@@ -19,7 +19,7 @@ export class Restaurant {
   public name: string;
   public address: string;
   public rating: number;
-  private _menuItems: MenuItem[]; // Composition: Owned and managed list of MenuItems
+  private _menuItems: MenuItem[]; 
 
   constructor(id: string, name: string, address: string, rating: number, menuItems: MenuItem[] = []) {
     this.id = id;
@@ -29,7 +29,7 @@ export class Restaurant {
     this._menuItems = menuItems;
   }
 
-  // Encapsulated access to composition elements
+  
   public get menuItems(): MenuItem[] {
     return [...this._menuItems];
   }
@@ -45,14 +45,14 @@ export class Restaurant {
     this._menuItems = this._menuItems.filter(item => item.id !== itemId);
   }
 
-  // Ensure JSON serialization maps getters and hides raw fields
+  
   public toJSON() {
     return {
       id: this.id,
       name: this.name,
       address: this.address,
       rating: this.rating,
-      menuItems: this.menuItems // maps the getter to JSON
+      menuItems: this.menuItems 
     };
   }
 }

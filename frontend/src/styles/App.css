@@ -24,7 +24,7 @@
   --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Global Reset */
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -61,7 +61,7 @@ button {
   transition: var(--transition);
 }
 
-/* Navbar */
+
 .navbar {
   position: sticky;
   top: 0;
@@ -149,7 +149,7 @@ button {
   transform: translateY(-1px);
 }
 
-/* Page Layout Container */
+
 .container {
   max-width: 1200px;
   margin: 2.5rem auto;
@@ -157,7 +157,7 @@ button {
   min-height: calc(100vh - 160px);
 }
 
-/* Academic Banner */
+
 .academic-banner {
   background: linear-gradient(135deg, var(--secondary) 0%, #0f172a 100%);
   color: white;
@@ -201,7 +201,7 @@ button {
   letter-spacing: 0.5px;
 }
 
-/* Auth Cards */
+
 .auth-wrapper {
   max-width: 480px;
   margin: 4rem auto;
@@ -292,7 +292,7 @@ button {
   font-weight: 600;
 }
 
-/* Restaurant Card Grid */
+
 .restaurant-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
@@ -382,7 +382,7 @@ button {
   box-shadow: 0 4px 15px rgba(255, 71, 87, 0.2);
 }
 
-/* Restaurant Details Header */
+
 .restaurant-detail-header {
   background: var(--card-bg);
   border-radius: var(--radius-lg);
@@ -425,7 +425,7 @@ button {
   font-weight: 600;
 }
 
-/* Menu Grid */
+
 .menu-sections {
   display: flex;
   flex-direction: column;
@@ -515,7 +515,7 @@ button {
   transform: scale(1.05);
 }
 
-/* Cart Page */
+
 .cart-layout {
   display: grid;
   grid-template-columns: 2fr 1fr;
@@ -603,7 +603,7 @@ button {
   text-decoration: underline;
 }
 
-/* Summary Card */
+
 .summary-card {
   background: var(--secondary);
   color: white;
@@ -662,7 +662,7 @@ button {
   box-shadow: 0 6px 20px rgba(255, 71, 87, 0.4);
 }
 
-/* Empty State */
+
 .empty-state {
   text-align: center;
   padding: 4rem 2rem;
@@ -678,7 +678,7 @@ button {
   margin-bottom: 2rem;
 }
 
-/* Checkout / Order Success */
+
 .payment-selector {
   display: flex;
   flex-direction: column;
@@ -723,7 +723,7 @@ button {
   font-size: 0.85rem;
 }
 
-/* Order History */
+
 .order-history-list {
   display: flex;
   flex-direction: column;
@@ -815,7 +815,7 @@ button {
   color: var(--secondary);
 }
 
-/* OOP Inspector Console */
+
 .oop-inspector {
   background: #0f172a;
   border-radius: var(--radius);
@@ -854,7 +854,7 @@ button {
   font-weight: bold;
 }
 
-/* Admin Form panel */
+
 .admin-add-item-panel {
   background: var(--card-bg);
   border-radius: var(--radius-lg);

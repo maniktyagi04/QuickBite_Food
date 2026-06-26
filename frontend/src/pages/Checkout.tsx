@@ -9,7 +9,7 @@ export const Checkout: React.FC = () => {
   const [deliveryAddress, setDeliveryAddress] = useState('123 Elm St, Foodville');
   const [paymentMethod, setPaymentMethod] = useState('UPI');
   
-  // Payment Details
+  
   const [upiId, setUpiId] = useState('customer@okaxis');
   const [cardNumber, setCardNumber] = useState('4321 5678 9012 3456');
   const [expiry, setExpiry] = useState('12/29');
@@ -18,7 +18,7 @@ export const Checkout: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
 
   const cartTotal = getCartTotal();
-  const grandTotal = cartTotal + 40 + 25; // items + delivery + taxes
+  const grandTotal = cartTotal + 40 + 25; 
 
   const handlePlaceOrder = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -39,7 +39,7 @@ export const Checkout: React.FC = () => {
         quantity: item.quantity
       }));
 
-      // Call API to create order
+      
       const res = await fetch(`${backendUrl}/api/orders`, {
         method: 'POST',
         headers: {
@@ -54,7 +54,7 @@ export const Checkout: React.FC = () => {
 
       addOopLog(`OOP Instantiation: Composed Order ID ${data.order.id} containing ${data.order.items.length} OrderItem items.`);
       
-      // Redirect to Payment simulation passing the payment details
+      
       const stateDetails = paymentMethod === 'UPI' 
         ? { upiId } 
         : paymentMethod === 'CARD' 

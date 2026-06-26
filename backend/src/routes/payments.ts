@@ -13,10 +13,10 @@ const paymentService = new PaymentService(paymentAdapter);
 const cartService = new CartService();
 const orderService = new OrderService(cartService);
 
-// 1. Local polymorphic payment processing
+
 router.post('/local', authenticateJWT, async (req: AuthenticatedRequest, res: Response) => {
   try {
-    const { orderId, method, details } = req.body; // details = { upiId } or { cardNumber, expiry } or {}
+    const { orderId, method, details } = req.body; 
     if (!orderId || !method) {
       return res.status(400).json({ error: "Missing orderId or payment method." });
     }
@@ -46,7 +46,7 @@ router.post('/local', authenticateJWT, async (req: AuthenticatedRequest, res: Re
         return res.status(400).json({ error: `Unsupported payment method: ${method}` });
     }
 
-    // Process using Service
+    
     const receiptMessage = await paymentService.processLocalPayment(
       order.id,
       order.totalAmount,
@@ -64,11 +64,11 @@ router.post('/local', authenticateJWT, async (req: AuthenticatedRequest, res: Re
   }
 });
 
-// 2. External Adapted Gateway payment processing (Adapter Pattern)
+
 router.post('/external', authenticateJWT, async (req: AuthenticatedRequest, res: Response) => {
   try {
     const { orderId, method, externalReceipt } = req.body; 
-    // externalReceipt = { totalPrice, gatewayTxnId, status }
+    
     if (!orderId || !method || !externalReceipt) {
       return res.status(400).json({ error: "Missing orderId, method, or externalReceipt payload." });
     }

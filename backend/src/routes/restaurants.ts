@@ -5,7 +5,7 @@ import { authenticateJWT, requireAdmin, AuthenticatedRequest } from '../middlewa
 const router = Router();
 const restaurantService = new RestaurantService();
 
-// View all restaurants
+
 router.get('/', async (req, res) => {
   try {
     const list = await restaurantService.getRestaurants();
@@ -15,7 +15,7 @@ router.get('/', async (req, res) => {
   }
 });
 
-// View restaurant details + menu
+
 router.get('/:id', async (req, res) => {
   try {
     const restaurant = await restaurantService.getRestaurantById(req.params.id);
@@ -28,7 +28,7 @@ router.get('/:id', async (req, res) => {
   }
 });
 
-// Add menu item (Admin Action)
+
 router.post('/:id/menu', authenticateJWT, requireAdmin, async (req: AuthenticatedRequest, res: Response) => {
   try {
     const { name, price, category } = req.body;

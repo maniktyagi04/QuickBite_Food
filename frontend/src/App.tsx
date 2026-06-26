@@ -13,7 +13,7 @@ import { PaymentPage } from './pages/PaymentPage';
 import { OrderHistory } from './pages/OrderHistory';
 import './styles/App.css';
 
-// Guard for authenticated pages
+
 const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { token } = useApp();
   if (!token) {
@@ -22,7 +22,7 @@ const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) =
   return <>{children}</>;
 };
 
-// Main App Layout
+
 const AppContent: React.FC = () => {
   return (
     <Router>

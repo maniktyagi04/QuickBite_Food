@@ -6,7 +6,7 @@ function runTests() {
   console.log("🧪 Running Academic OOP & Design Pattern Tests");
   console.log("==========================================\n");
 
-  // 1. Inheritance Test (User -> Customer, Admin)
+  
   console.log("▶ [Test 1] Inheritance");
   const customer = new Customer("c123", "Alice", "alice@test.com", "hash_alice", "123 Elm St");
   const admin = new Admin("a999", "Bob Manager", "bob@test.com", "hash_bob", "Logistics");
@@ -20,7 +20,7 @@ function runTests() {
     throw new Error("Inheritance failed for Customer");
   }
 
-  // 2. Encapsulation Test (passwordHash & totalAmount getters/setters)
+  
   console.log("\n▶ [Test 2] Encapsulation");
   try {
     customer.passwordHash = "new_secure_hash_value";
@@ -29,7 +29,7 @@ function runTests() {
     console.error("❌ Encapsulation test failed:", err.message);
   }
 
-  // 3. Composition Test (Restaurant contains MenuItems)
+  
   console.log("\n▶ [Test 3] Composition (Restaurant & MenuItem)");
   const pizzaPalace = new Restaurant("r1", "Pizza Palace", "456 Oak Ave", 4.8);
   const m1 = new MenuItem("m1", "r1", "Margherita Pizza", 199, "Pizza");
@@ -48,12 +48,12 @@ function runTests() {
     throw new Error("Composition failed");
   }
 
-  // 4. Cart Composition & Calculations
+  
   console.log("\n▶ [Test 4] Composition & Encapsulation (Cart & CartItem)");
   const cart = new Cart(customer.id);
-  cart.addItem(m1, 2); // 2 * 199 = 398
-  cart.addItem(m2, 1); // 1 * 99 = 99
-  // Total should be 398 + 99 = 497
+  cart.addItem(m1, 2); 
+  cart.addItem(m2, 1); 
+  
 
   console.log(`- Cart contains ${cart.getItems().length} items.`);
   console.log(`- Encapsulated Total Amount calculation: ₹${cart.totalAmount}`);
@@ -63,7 +63,7 @@ function runTests() {
     throw new Error(`Calculation error. Got ${cart.totalAmount}, expected 497`);
   }
 
-  // 5. Polymorphism Test (Polymorphic Payments)
+  
   console.log("\n▶ [Test 5] Polymorphism (Polymorphic Payments)");
   const amountToPay = cart.totalAmount;
   
@@ -85,10 +85,10 @@ function runTests() {
     throw new Error("Polymorphic call output discrepancy.");
   }
 
-  // 6. Structural Adapter Pattern Test
+  
   console.log("\n▶ [Test 6] Structural Adapter Design Pattern");
   
-  // Emulate raw response from external system
+  
   const rawExternalResponse: ExternalPaymentResponse = {
     totalPrice: 497,
     gatewayTxnId: "TXN_789456123",
@@ -97,7 +97,7 @@ function runTests() {
   
   console.log("- External third-party payment system returns:", JSON.stringify(rawExternalResponse));
   
-  // Adapt to QuickBite expected format
+  
   const adapter = new PaymentAdapter();
   const adaptedResponse = adapter.adapt(rawExternalResponse);
 

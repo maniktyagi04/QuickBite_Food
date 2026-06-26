@@ -7,11 +7,11 @@ const router = Router();
 const cartService = new CartService();
 const orderService = new OrderService(cartService);
 
-// Place order
+
 router.post('/', authenticateJWT, async (req: AuthenticatedRequest, res: Response) => {
   try {
     if (!req.user) return res.status(401).json({ error: "Unauthorized" });
-    const { items } = req.body; // Array of { menuItemId, quantity }
+    const { items } = req.body; 
 
     if (!items || !Array.isArray(items) || items.length === 0) {
       return res.status(400).json({ error: "Order items are required." });
@@ -34,7 +34,7 @@ router.post('/', authenticateJWT, async (req: AuthenticatedRequest, res: Respons
   }
 });
 
-// View order history
+
 router.get('/', authenticateJWT, async (req: AuthenticatedRequest, res: Response) => {
   try {
     if (!req.user) return res.status(401).json({ error: "Unauthorized" });
@@ -45,7 +45,7 @@ router.get('/', authenticateJWT, async (req: AuthenticatedRequest, res: Response
   }
 });
 
-// View order details
+
 router.get('/:id', authenticateJWT, async (req: AuthenticatedRequest, res: Response) => {
   try {
     if (!req.user) return res.status(401).json({ error: "Unauthorized" });
@@ -55,7 +55,7 @@ router.get('/:id', authenticateJWT, async (req: AuthenticatedRequest, res: Respo
       return res.status(404).json({ error: "Order not found" });
     }
 
-    // Security check: Only allow customer who placed it, or an admin
+    
     if (order.userId !== req.user.id && req.user.role !== 'ADMIN') {
       return res.status(403).json({ error: "Access denied." });
     }

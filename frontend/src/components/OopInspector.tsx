@@ -26,7 +26,7 @@ export const OopInspector: React.FC = () => {
             const timestamp = parts[0] + ']';
             const message = parts[1];
             
-            // Highlight OOP keywords for pedagogical visual feedback
+            
             let coloredMessage = <span>{message}</span>;
             if (message.startsWith('OOP Instantiation:')) {
               coloredMessage = <span style={{ color: '#a7f3d0' }}>{message}</span>;

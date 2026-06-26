@@ -8,7 +8,7 @@ export const Register: React.FC = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [role, setRole] = useState('CUSTOMER');
-  const [extra, setExtra] = useState(''); // Address for Customer, Department for Admin
+  const [extra, setExtra] = useState(''); 
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
   const [loading, setLoading] = useState(false);

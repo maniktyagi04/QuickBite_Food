@@ -8,7 +8,7 @@ export class User {
   public name: string;
   public email: string;
   public role: string;
-  private _passwordHash: string; // Encapsulated private field
+  private _passwordHash: string; 
 
   constructor(id: string, name: string, email: string, role: string, passwordHash: string) {
     this.id = id;
@@ -18,18 +18,18 @@ export class User {
     this._passwordHash = passwordHash;
   }
 
-  // Getter for encapsulated password hash
+  
   public get passwordHash(): string {
     return this._passwordHash;
   }
 
-  // Setter for encapsulated password hash
+  
   public set passwordHash(newHash: string) {
     if (!newHash) throw new Error("Password hash cannot be empty.");
     this._passwordHash = newHash;
   }
 
-  // Secure serialization method to protect raw fields like _passwordHash
+  
   public toJSON() {
     return {
       id: this.id,

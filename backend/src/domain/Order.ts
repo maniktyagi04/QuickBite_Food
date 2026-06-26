@@ -15,9 +15,9 @@ export class OrderItem {
 export class Order {
   public id: string;
   public userId: string;
-  private _items: OrderItem[]; // Composition: Order owns its OrderItems
-  private _totalAmount: number; // Encapsulated private field
-  private _status: string; // Encapsulated private field
+  private _items: OrderItem[]; 
+  private _totalAmount: number; 
+  private _status: string; 
   public createdAt: Date;
 
   constructor(id: string, userId: string, items: OrderItem[], totalAmount: number, status: string, createdAt: Date) {
@@ -29,7 +29,7 @@ export class Order {
     this.createdAt = createdAt;
   }
 
-  // Encapsulated getters & setters
+  
   public get items(): OrderItem[] {
     return [...this._items];
   }
@@ -50,7 +50,7 @@ export class Order {
     this._status = newStatus;
   }
 
-  // Map encapsulated fields to standard JSON structure
+  
   public toJSON() {
     return {
       id: this.id,

@@ -1,11 +1,11 @@
 import { PaymentMethod } from './interfaces';
 
-// Entity class matching the database representation
+
 export class Payment {
   public id: string;
   public orderId: string;
   public paymentMethod: string;
-  private _paymentStatus: string; // Encapsulated private field
+  private _paymentStatus: string; 
 
   constructor(id: string, orderId: string, paymentMethod: string, paymentStatus: string) {
     this.id = id;
@@ -36,7 +36,7 @@ export class Payment {
   }
 }
 
-// Polymorphic payment method classes
+
 export class UpiPayment implements PaymentMethod {
   public upiId: string;
 
@@ -54,7 +54,7 @@ export class CardPayment implements PaymentMethod {
   public expiry: string;
 
   constructor(cardNumber: string, expiry: string) {
-    this.cardNumber = cardNumber.replace(/\d(?=\d{4})/g, "*"); // Mask card
+    this.cardNumber = cardNumber.replace(/\d(?=\d{4})/g, "*"); 
     this.expiry = expiry;
   }
 
@@ -69,7 +69,7 @@ export class CashPayment implements PaymentMethod {
   }
 }
 
-// Open-Closed Principle Demonstrator: New payment method can be added as a separate class
+
 export class NetBankingPayment implements PaymentMethod {
   public bankName: string;
 

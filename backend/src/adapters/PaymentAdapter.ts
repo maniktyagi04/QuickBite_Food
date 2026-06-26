@@ -1,29 +1,20 @@
-/**
- * Interface representing raw payment transaction responses from a third-party gateway.
- */
+
 export interface ExternalPaymentResponse {
-  totalPrice: number;       // External gateway uses 'totalPrice' instead of 'amount'
+  totalPrice: number;       
   gatewayTxnId: string;
-  status: string;           // E.g., 'SUCCESS', 'FAIL', 'PENDING'
+  status: string;           
 }
 
-/**
- * Interface representing the formatted transaction data expected by the QuickBite payment service.
- */
+
 export interface AdaptedPaymentResponse {
-  amount: number;           // Adapted from 'totalPrice'
+  amount: number;           
   transactionId: string;
   paymentStatus: 'COMPLETED' | 'FAILED' | 'PENDING';
 }
 
-/**
- * PaymentAdapter Class (Adapter Pattern)
- * Translates third-party gateway response structures into the unified internal format.
- */
+
 export class PaymentAdapter {
-  /**
-   * Adapt external payment response to internal payment response format.
-   */
+  
   public adapt(external: ExternalPaymentResponse): AdaptedPaymentResponse {
     let mappedStatus: 'COMPLETED' | 'FAILED' | 'PENDING';
 
@@ -40,7 +31,7 @@ export class PaymentAdapter {
     }
 
     return {
-      amount: external.totalPrice, // Structural mapping: totalPrice -> amount
+      amount: external.totalPrice, 
       transactionId: external.gatewayTxnId,
       paymentStatus: mappedStatus
     };

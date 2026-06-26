@@ -6,9 +6,7 @@ import { User, Customer, Admin } from '../domain';
 const JWT_SECRET = process.env.JWT_SECRET || 'quickbite_super_secret_key';
 
 export class AuthService {
-  /**
-   * Registers a new user and returns a domain User subclass instance.
-   */
+  
   public async register(name: string, email: string, passwordText: string, role: string, extra?: string): Promise<User> {
     const existing = await prisma.user.findUnique({ where: { email } });
     if (existing) {
@@ -28,9 +26,7 @@ export class AuthService {
     return this.mapToDomain(dbUser, extra);
   }
 
-  /**
-   * Authenticates user, returns domain User subclass instance and JWT token.
-   */
+  
   public async login(email: string, passwordText: string): Promise<{ user: User, token: string }> {
     const dbUser = await prisma.user.findUnique({ where: { email } });
     if (!dbUser) {
@@ -52,9 +48,7 @@ export class AuthService {
     return { user: userObj, token };
   }
 
-  /**
-   * Maps a database user row to a domain model object (Customer or Admin).
-   */
+  
   public mapToDomain(dbUser: any, extra?: string): User {
     if (dbUser.role === 'ADMIN') {
       return new Admin(dbUser.id, dbUser.name, dbUser.email, dbUser.password, extra || 'General Management');

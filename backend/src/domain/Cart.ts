@@ -12,14 +12,14 @@ export class CartItem {
 
 export class Cart {
   public userId: string;
-  private _items: CartItem[]; // Composition: Cart owns its CartItems
+  private _items: CartItem[]; 
 
   constructor(userId: string, items: CartItem[] = []) {
     this.userId = userId;
     this._items = items;
   }
 
-  // Encapsulated list retrieval
+  
   public getItems(): CartItem[] {
     return [...this._items];
   }
@@ -52,7 +52,7 @@ export class Cart {
     this._items = [];
   }
 
-  // Encapsulated read-only getter for calculation
+  
   public get totalAmount(): number {
     return this._items.reduce((total, item) => total + item.menuItem.price * item.quantity, 0);
   }

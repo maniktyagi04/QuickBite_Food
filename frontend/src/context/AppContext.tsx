@@ -69,15 +69,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const clearOopLogs = () => setOopLogs([]);
 
-  // Restore session
+  
   useEffect(() => {
     if (token) {
-      // Decode JWT token loosely to retrieve user details
+      
       try {
         const payload = JSON.parse(atob(token.split('.')[1]));
         setUser({
           id: payload.id,
-          name: payload.email.split('@')[0], // placeholder name
+          name: payload.email.split('@')[0], 
           email: payload.email,
           role: payload.role
         });
@@ -160,7 +160,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const getCartTotal = () => {
-    // Matches Backend Cart totalAmount getter
+    
     return cart.reduce((total, ci) => total + ci.menuItem.price * ci.quantity, 0);
   };
 

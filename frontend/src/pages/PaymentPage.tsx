@@ -17,7 +17,7 @@ export const PaymentPage: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<{ type: string; receipt?: string; mapping?: string; msg?: string } | null>(null);
 
-  // Method 1: Local Polymorphic Payment Processing
+  
   const handleLocalPayment = async () => {
     setLoading(true);
     addOopLog(`Action: Initiating Local Polymorphic Payment. Expected Strategy: ${state.method}`);
@@ -54,14 +54,14 @@ export const PaymentPage: React.FC = () => {
     }
   };
 
-  // Method 2: External Gateway Simulation + Adapter Pattern
+  
   const handleExternalPayment = async () => {
     setLoading(true);
     addOopLog("Action: Simulating External Payment Gateway transaction.");
 
-    // Simulate raw, incompatible gateway response
+    
     const mockExternalGatewayResponse = {
-      totalPrice: state.grandTotal, // External uses 'totalPrice' instead of 'amount'
+      totalPrice: state.grandTotal, 
       gatewayTxnId: 'TXN_' + Math.floor(Math.random() * 1000000000),
       status: 'SUCCESS'
     };
@@ -69,7 +69,7 @@ export const PaymentPage: React.FC = () => {
     addOopLog(`Adapter Pattern: External Gateway returned incompatible payload: ${JSON.stringify(mockExternalGatewayResponse)}`);
 
     try {
-      // Send raw payload to backend external adapter endpoint
+      
       const res = await fetch(`${backendUrl}/api/payments/external`, {
         method: 'POST',
         headers: {

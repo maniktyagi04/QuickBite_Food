@@ -18,7 +18,7 @@ export const RestaurantMenu: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  // Admin form state
+  
   const [name, setName] = useState('');
   const [price, setPrice] = useState('');
   const [category, setCategory] = useState('');
@@ -75,7 +75,7 @@ export const RestaurantMenu: React.FC = () => {
       setPrice('');
       setCategory('');
       
-      // Reload details to show newly added item
+      
       fetchRestaurantDetails();
     } catch (err: any) {
       setAdminMsg(`❌ Error: ${err.message}`);

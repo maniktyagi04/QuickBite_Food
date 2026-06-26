@@ -5,7 +5,7 @@ import { authenticateJWT, AuthenticatedRequest } from '../middleware/auth';
 const router = Router();
 const authService = new AuthService();
 
-// Register
+
 router.post('/register', async (req, res) => {
   try {
     const { name, email, password, role, extra } = req.body;
@@ -27,7 +27,7 @@ router.post('/register', async (req, res) => {
   }
 });
 
-// Login
+
 router.post('/login', async (req, res) => {
   try {
     const { email, password } = req.body;
@@ -50,11 +50,11 @@ router.post('/login', async (req, res) => {
   }
 });
 
-// Profile
+
 router.get('/profile', authenticateJWT, async (req: AuthenticatedRequest, res: Response) => {
   try {
     if (!req.user) return res.status(401).json({ error: "Unauthorized" });
-    // Simulate fetching full profile
+    
     res.json({ user: req.user });
   } catch (err: any) {
     res.status(500).json({ error: err.message });
